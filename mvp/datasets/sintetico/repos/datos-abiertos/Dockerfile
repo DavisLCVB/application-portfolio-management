@@ -1,4 +1,5 @@
-FROM eclipse-temurin:17-jre-alpine
+FROM node:20-alpine
 WORKDIR /app
-COPY target/datos-abiertos.jar app.jar
-ENTRYPOINT ["java", "-jar", "app.jar"]
+COPY . .
+RUN npm ci --omit=dev
+CMD ["npm", "start"]

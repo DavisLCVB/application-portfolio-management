@@ -1,5 +1,4 @@
-FROM node:20-alpine
+FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
-COPY . .
-RUN npm ci --omit=dev
-CMD ["npm", "start"]
+COPY target/gestoin-riesgos.jar app.jar
+ENTRYPOINT ["java", "-jar", "app.jar"]

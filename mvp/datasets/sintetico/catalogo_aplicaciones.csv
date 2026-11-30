@@ -1,31 +1,41 @@
 Codigo,Nombre Aplicacion,Responsable Tecnico,Lenguaje Principal,Version Runtime,Dependencias,SLA Uptime,Proveedor,Alias
-APP-001,Catastro Municipal Digital,Lucía Ramos <lramos@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,CMD
-APP-002,Sistema de Seguimiento de Obras,Diego Salas <dsalas@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,SSO
-APP-003,Gestión de Recursos Humanos,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Planillas
-APP-004,Pasarela de Recaudación,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Pagos en Línea
-APP-005,Sistema de Reportes Gerenciales Financieros,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,
-APP-006,Sistema de Gestión de Inversiones,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,SGI
-APP-007,Sistema de Consulta de Deudas Coactivas,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,
-APP-008,Sistema de Registro de Visitas Externo,Diego Salas <dsalas@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,
-APP-009,Plataforma de Firma Electrónica,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Firmador Institucional
-APP-010,Sistema de Trámite Documentario,Martín Quispe <mquispe@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,STD
-APP-011,Sistema de Registro de Visitas Interno,Rosa Huamán <rhuaman@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,
-APP-012,Sistema de Gestión de Convenios,Lucía Ramos <lramos@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,SGCON
-APP-013,Sistema de Gestión de Archivos,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,SGA
-APP-014,Sistema de Contabilidad Gubernamental,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,SCG
-APP-015,Sistema de Registro Civil,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,SRC
-APP-016,Sistema de Planeamiento Presupuestal,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,SPP
-APP-017,Mesa de Partes Virtual Central,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,
-APP-018,Sistema de Atención al Ciudadano,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,Mesa de Ayuda
-APP-019,Registro de Proveedores del Estado,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,RPE
-APP-020,Sistema de Reportes Gerenciales Operativos,Lucía Ramos <lramos@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,
-APP-021,Sistema de Control de Viáticos,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,SCV
-APP-022,Sistema de Gestión de Expedientes,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,SGE
-APP-023,Sistema de Gestión de Flota Vehicular,Diego Salas <dsalas@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,SGFV
-APP-024,Mesa de Partes Virtual Regional,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,
-APP-025,Sistema de Gestión de Riesgos,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,SGR
-APP-026,Plataforma de Datos Abiertos,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,PDA
-APP-027,Sistema de Quejas y Reclamos,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,SQR
-APP-028,Sistema de Notificaciones Electrónicas,Diego Salas <dsalas@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,SNE
-APP-029,Registro de Licencias de Funcionamiento,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,RLF
-APP-030,Sistema de Consulta de Deudas Tributarias,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,
+APP-001,Sistema de Registro de Visitas Externo,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,
+APP-002,Sistema de Atención al Ciudadano,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,Mesa de Ayuda
+APP-003,Portal de Proveedores 1.0,Roberto Silva <rsilva@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,Portal Proveedores v1
+APP-004,Sistema de Consulta de Deudas Tributarias,Martín Quispe <mquispe@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,
+APP-005,Sistema de Notificaciones Electrónicas,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,SNE
+APP-006,Sistema de Contabilidad Gubernamental,Lucía Ramos <lramos@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,SCG
+APP-007,Portal de Proveedores 2.0,Patricia López <plópez@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Portal Proveedores v2
+APP-008,Mesa de Partes Virtual Central,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,
+APP-009,Plataforma de Datos Abiertos,Lucía Ramos <lramos@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,PDA
+APP-010,Gestión Documental,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,
+APP-011,Sistema de Seguimiento de Obras,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,SSO
+APP-012,Sistema de Facturación v2,Ana Gutiérrez <agutiérrez@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,Facturación Electrónica Versión 2
+APP-013,Sistema de Gestión de Convenios,Martín Quispe <mquispe@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,SGCON
+APP-014,Plataforma de Firma Electrónica,Martín Quispe <mquispe@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Firmador Institucional
+APP-015,Sistema de Gestión de Archivos,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,SGA
+APP-016,Sistema de Reportes Gerenciales Financieros,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,
+APP-017,Contabilidad Legacy,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,
+APP-018,Catastro Digital,Lucía Ramos <lramos@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,
+APP-019,Sistema de Gestión de Expedientes,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,SGE
+APP-020,Sistema de Control de Viáticos,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Integra Sistemas Corporativos S.A.C.,SCV
+APP-021,Sistema de Facturación v1,Carlos Mendoza <cmendoza@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,Facturación Electrónica Versión 1
+APP-022,Nómina Legacy,Diego Salas <dsalas@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,
+APP-023,Sistema de Trámite Documentario,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,STD
+APP-024,Sistema de Consulta de Deudas Coactivas,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,
+APP-025,Sistema de Planeamiento Presupuestal,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,SPP
+APP-026,Sistema de Quejas y Reclamos,Rosa Huamán <rhuaman@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,SQR
+APP-027,Gestión de Recursos Humanos,Diego Salas <dsalas@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,Planillas
+APP-028,Sistema de Reportes Gerenciales Operativos,Raúl Vega <rvega@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,
+APP-029,Presupuesto Legacy,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,TecnoServicios Públicos E.I.R.L.,
+APP-030,Registro de Proveedores del Estado,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,RPE
+APP-031,Sistema de Gestión de Flota Vehicular,Martín Quispe <mquispe@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Soluciones Digitales del Sur S.A.,SGFV
+APP-032,Sistema de Registro de Visitas Interno,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,
+APP-033,Sistema de Gestión de Inversiones,Diego Salas <dsalas@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,SGI
+APP-034,Sistema de Gestión de Riesgos,Rosa Huamán <rhuaman@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,SGR
+APP-035,Tesorería Legacy,Martín Quispe <mquispe@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,TecnoServicios Públicos E.I.R.L.,
+APP-036,Registro de Licencias de Funcionamiento,Elena Torres <etorres@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,RLF
+APP-037,Catastro Municipal Digital,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Consorcio Andino de Software S.A.C.,CMD
+APP-038,Sistema de Registro Civil,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Consorcio Andino de Software S.A.C.,SRC
+APP-039,Pasarela de Recaudación,Raúl Vega <rvega@entidad.example>,Java,OpenJDK 17,"Spring Boot, Hibernate, PostgreSQL JDBC",99.5%,Soluciones Digitales del Sur S.A.,Pagos en Línea
+APP-040,Mesa de Partes Virtual Regional,Elena Torres <etorres@entidad.example>,TypeScript,Node.js 20,"React, Next.js, Express",99.5%,Integra Sistemas Corporativos S.A.C.,

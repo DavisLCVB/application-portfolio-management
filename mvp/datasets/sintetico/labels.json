@@ -1,189 +1,312 @@
 {
   "calibration_ratio": 0.7,
   "category_counts": {
+    "asset_no_repo_access": 4,
     "clear_match": 10,
     "conflict": 4,
+    "contradictory_sources": 4,
     "divergent_alias": 4,
     "multi_app_contract": 4,
+    "near_identical_names": 8,
     "noise": 6,
     "orphan_contract": 4,
     "orphan_repo": 4
   },
   "items": [
     {
-      "category": "clear_match",
-      "evidence_id": "TDR-2024-ORG-0208",
+      "category": "asset_no_repo_access",
+      "evidence_id": "TDR-2024-ORG-0165",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-002"
+        "APP-029"
       ],
       "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0208.md",
+      "path": "contratos/tdr-2024-org-0165.md",
       "split": "calibration"
     },
     {
-      "category": "multi_app_contract",
-      "evidence_id": "TDR-2024-ORG-0256",
+      "category": "asset_no_repo_access",
+      "evidence_id": "TDR-2024-ORG-0223",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-012",
-        "APP-013"
+        "APP-017"
       ],
-      "expected_outcome": "multi_app",
+      "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0256.md",
-      "split": "calibration"
-    },
-    {
-      "category": "orphan_contract",
-      "evidence_id": "TDR-2024-ORG-0265",
-      "evidence_type": "contrato",
-      "expected_app_ids": [],
-      "expected_outcome": "orphan",
-      "noise": null,
-      "path": "contratos/tdr-2024-org-0265.md",
-      "split": "calibration"
-    },
-    {
-      "category": "multi_app_contract",
-      "evidence_id": "TDR-2024-ORG-0303",
-      "evidence_type": "contrato",
-      "expected_app_ids": [
-        "APP-010",
-        "APP-029"
-      ],
-      "expected_outcome": "multi_app",
-      "noise": null,
-      "path": "contratos/tdr-2024-org-0303.md",
+      "path": "contratos/tdr-2024-org-0223.md",
       "split": "evaluation"
     },
     {
       "category": "clear_match",
-      "evidence_id": "TDR-2024-ORG-0405",
+      "evidence_id": "TDR-2024-ORG-0269",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-023"
+        "APP-011"
       ],
       "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0405.md",
+      "path": "contratos/tdr-2024-org-0269.md",
       "split": "calibration"
     },
     {
-      "category": "multi_app_contract",
-      "evidence_id": "TDR-2024-ORG-0482",
+      "category": "orphan_contract",
+      "evidence_id": "TDR-2024-ORG-0305",
       "evidence_type": "contrato",
-      "expected_app_ids": [
-        "APP-015",
-        "APP-019"
-      ],
-      "expected_outcome": "multi_app",
+      "expected_app_ids": [],
+      "expected_outcome": "orphan",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0482.md",
+      "path": "contratos/tdr-2024-org-0305.md",
       "split": "calibration"
     },
     {
       "category": "noise",
-      "evidence_id": "TDR-2024-ORG-0619",
+      "evidence_id": "TDR-2024-ORG-0316",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-028"
+        "APP-005"
       ],
       "expected_outcome": "linked",
       "noise": "repeated_vendor",
-      "path": "contratos/tdr-2024-org-0619.md",
+      "path": "contratos/tdr-2024-org-0316.md",
       "split": "calibration"
     },
     {
-      "category": "orphan_contract",
-      "evidence_id": "TDR-2024-ORG-0652",
-      "evidence_type": "contrato",
-      "expected_app_ids": [],
-      "expected_outcome": "orphan",
-      "noise": null,
-      "path": "contratos/tdr-2024-org-0652.md",
-      "split": "evaluation"
-    },
-    {
-      "category": "multi_app_contract",
-      "evidence_id": "TDR-2024-ORG-0723",
+      "category": "asset_no_repo_access",
+      "evidence_id": "TDR-2024-ORG-0330",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-019",
-        "APP-021"
+        "APP-035"
       ],
-      "expected_outcome": "multi_app",
+      "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0723.md",
+      "path": "contratos/tdr-2024-org-0330.md",
       "split": "calibration"
     },
     {
-      "category": "clear_match",
-      "evidence_id": "TDR-2024-ORG-0740",
+      "category": "asset_no_repo_access",
+      "evidence_id": "TDR-2024-ORG-0353",
       "evidence_type": "contrato",
       "expected_app_ids": [
         "APP-022"
       ],
       "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0740.md",
-      "split": "evaluation"
+      "path": "contratos/tdr-2024-org-0353.md",
+      "split": "calibration"
+    },
+    {
+      "category": "clear_match",
+      "evidence_id": "TDR-2024-ORG-0371",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-025"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0371.md",
+      "split": "calibration"
+    },
+    {
+      "category": "orphan_contract",
+      "evidence_id": "TDR-2024-ORG-0419",
+      "evidence_type": "contrato",
+      "expected_app_ids": [],
+      "expected_outcome": "orphan",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0419.md",
+      "split": "calibration"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "TDR-2024-ORG-0482",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-003"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0482.md",
+      "split": "calibration"
+    },
+    {
+      "category": "orphan_contract",
+      "evidence_id": "TDR-2024-ORG-0508",
+      "evidence_type": "contrato",
+      "expected_app_ids": [],
+      "expected_outcome": "orphan",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0508.md",
+      "split": "calibration"
     },
     {
       "category": "noise",
-      "evidence_id": "TDR-2024-ORG-0754",
+      "evidence_id": "TDR-2024-ORG-0533",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-001"
+        "APP-037"
       ],
       "expected_outcome": "linked",
       "noise": "typo",
-      "path": "contratos/tdr-2024-org-0754.md",
+      "path": "contratos/tdr-2024-org-0533.md",
+      "split": "calibration"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "TDR-2024-ORG-0548",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-007"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0548.md",
+      "split": "calibration"
+    },
+    {
+      "category": "contradictory_sources",
+      "evidence_id": "TDR-2024-ORG-0562",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-010"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0562.md",
+      "split": "calibration"
+    },
+    {
+      "category": "contradictory_sources",
+      "evidence_id": "TDR-2024-ORG-0629",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-018"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0629.md",
+      "split": "calibration"
+    },
+    {
+      "category": "clear_match",
+      "evidence_id": "TDR-2024-ORG-0640",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-019"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0640.md",
+      "split": "calibration"
+    },
+    {
+      "category": "multi_app_contract",
+      "evidence_id": "TDR-2024-ORG-0652",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-020",
+        "APP-030"
+      ],
+      "expected_outcome": "multi_app",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0652.md",
+      "split": "calibration"
+    },
+    {
+      "category": "clear_match",
+      "evidence_id": "TDR-2024-ORG-0721",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-009"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0721.md",
       "split": "evaluation"
     },
     {
+      "category": "near_identical_names",
+      "evidence_id": "TDR-2024-ORG-0765",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-012"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0765.md",
+      "split": "calibration"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "TDR-2024-ORG-0787",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-021"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0787.md",
+      "split": "evaluation"
+    },
+    {
+      "category": "multi_app_contract",
+      "evidence_id": "TDR-2024-ORG-0806",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-030",
+        "APP-038"
+      ],
+      "expected_outcome": "multi_app",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0806.md",
+      "split": "calibration"
+    },
+    {
       "category": "orphan_contract",
-      "evidence_id": "TDR-2024-ORG-0880",
+      "evidence_id": "TDR-2024-ORG-0830",
       "evidence_type": "contrato",
       "expected_app_ids": [],
       "expected_outcome": "orphan",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0880.md",
+      "path": "contratos/tdr-2024-org-0830.md",
+      "split": "evaluation"
+    },
+    {
+      "category": "multi_app_contract",
+      "evidence_id": "TDR-2024-ORG-0847",
+      "evidence_type": "contrato",
+      "expected_app_ids": [
+        "APP-013",
+        "APP-015"
+      ],
+      "expected_outcome": "multi_app",
+      "noise": null,
+      "path": "contratos/tdr-2024-org-0847.md",
       "split": "calibration"
     },
     {
-      "category": "orphan_contract",
-      "evidence_id": "TDR-2024-ORG-0897",
+      "category": "multi_app_contract",
+      "evidence_id": "TDR-2024-ORG-0873",
       "evidence_type": "contrato",
-      "expected_app_ids": [],
-      "expected_outcome": "orphan",
+      "expected_app_ids": [
+        "APP-023",
+        "APP-036"
+      ],
+      "expected_outcome": "multi_app",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0897.md",
-      "split": "calibration"
+      "path": "contratos/tdr-2024-org-0873.md",
+      "split": "evaluation"
     },
     {
       "category": "clear_match",
-      "evidence_id": "TDR-2024-ORG-0961",
+      "evidence_id": "TDR-2024-ORG-0993",
       "evidence_type": "contrato",
       "expected_app_ids": [
-        "APP-026"
+        "APP-031"
       ],
       "expected_outcome": "linked",
       "noise": null,
-      "path": "contratos/tdr-2024-org-0961.md",
-      "split": "calibration"
-    },
-    {
-      "category": "clear_match",
-      "evidence_id": "TDR-2024-ORG-0991",
-      "evidence_type": "contrato",
-      "expected_app_ids": [
-        "APP-016"
-      ],
-      "expected_outcome": "linked",
-      "noise": null,
-      "path": "contratos/tdr-2024-org-0991.md",
+      "path": "contratos/tdr-2024-org-0993.md",
       "split": "calibration"
     },
     {
@@ -197,12 +320,24 @@
       "split": "evaluation"
     },
     {
+      "category": "contradictory_sources",
+      "evidence_id": "catastro-digital",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-018"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/catastro-digital",
+      "split": "evaluation"
+    },
+    {
       "category": "conflict",
       "evidence_id": "consulta-deudas",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-007",
-        "APP-030"
+        "APP-004",
+        "APP-024"
       ],
       "expected_outcome": "conflict",
       "noise": null,
@@ -224,7 +359,7 @@
       "evidence_id": "datos-abiertos",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-026"
+        "APP-009"
       ],
       "expected_outcome": "linked",
       "noise": null,
@@ -232,28 +367,52 @@
       "split": "evaluation"
     },
     {
+      "category": "near_identical_names",
+      "evidence_id": "facturacion-v1",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-021"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/facturacion-v1",
+      "split": "calibration"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "facturacion-v2",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-012"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/facturacion-v2",
+      "split": "calibration"
+    },
+    {
       "category": "divergent_alias",
       "evidence_id": "firmador-backend",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-009"
+        "APP-014"
       ],
       "expected_outcome": "linked",
       "noise": null,
       "path": "repos/firmador-backend",
-      "split": "evaluation"
+      "split": "calibration"
     },
     {
       "category": "clear_match",
       "evidence_id": "flota-vehicular",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-023"
+        "APP-031"
       ],
       "expected_outcome": "linked",
       "noise": null,
       "path": "repos/flota-vehicular",
-      "split": "evaluation"
+      "split": "calibration"
     },
     {
       "category": "orphan_repo",
@@ -266,11 +425,23 @@
       "split": "calibration"
     },
     {
+      "category": "contradictory_sources",
+      "evidence_id": "gestion-documental",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-010"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/gestion-documental",
+      "split": "calibration"
+    },
+    {
       "category": "clear_match",
       "evidence_id": "gestion-expedientes",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-022"
+        "APP-019"
       ],
       "expected_outcome": "linked",
       "noise": null,
@@ -279,34 +450,34 @@
     },
     {
       "category": "noise",
-      "evidence_id": "gestion-inverisones",
+      "evidence_id": "gestion-invesriones",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-006"
+        "APP-033"
       ],
       "expected_outcome": "linked",
       "noise": "typo",
-      "path": "repos/gestion-inverisones",
-      "split": "evaluation"
+      "path": "repos/gestion-invesriones",
+      "split": "calibration"
     },
     {
       "category": "noise",
       "evidence_id": "gestoin-riesgos",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-025"
+        "APP-034"
       ],
       "expected_outcome": "linked",
       "noise": "typo",
       "path": "repos/gestoin-riesgos",
-      "split": "calibration"
+      "split": "evaluation"
     },
     {
       "category": "divergent_alias",
       "evidence_id": "helpdesk-ciudadano",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-018"
+        "APP-002"
       ],
       "expected_outcome": "linked",
       "noise": null,
@@ -318,8 +489,8 @@
       "evidence_id": "mesa-partes-virtual",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-017",
-        "APP-024"
+        "APP-008",
+        "APP-040"
       ],
       "expected_outcome": "conflict",
       "noise": null,
@@ -331,7 +502,7 @@
       "evidence_id": "planeamiento-presupuestal",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-016"
+        "APP-025"
       ],
       "expected_outcome": "linked",
       "noise": null,
@@ -343,12 +514,36 @@
       "evidence_id": "planillas-core",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-003"
+        "APP-027"
       ],
       "expected_outcome": "linked",
       "noise": null,
       "path": "repos/planillas-core",
+      "split": "evaluation"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "portal-proveedores-v1",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-003"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/portal-proveedores-v1",
       "split": "calibration"
+    },
+    {
+      "category": "near_identical_names",
+      "evidence_id": "portal-proveedores-v2",
+      "evidence_type": "repositorio",
+      "expected_app_ids": [
+        "APP-007"
+      ],
+      "expected_outcome": "linked",
+      "noise": null,
+      "path": "repos/portal-proveedores-v2",
+      "split": "evaluation"
     },
     {
       "category": "orphan_repo",
@@ -365,8 +560,8 @@
       "evidence_id": "registro-visitas",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-008",
-        "APP-011"
+        "APP-001",
+        "APP-032"
       ],
       "expected_outcome": "conflict",
       "noise": null,
@@ -378,8 +573,8 @@
       "evidence_id": "reportes-gerenciales",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-005",
-        "APP-020"
+        "APP-016",
+        "APP-028"
       ],
       "expected_outcome": "conflict",
       "noise": null,
@@ -391,31 +586,31 @@
       "evidence_id": "scg-core",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-014"
+        "APP-006"
       ],
       "expected_outcome": "linked",
       "noise": "abbreviation",
       "path": "repos/scg-core",
-      "split": "calibration"
+      "split": "evaluation"
     },
     {
       "category": "clear_match",
       "evidence_id": "seguimiento-obras",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-002"
+        "APP-011"
       ],
       "expected_outcome": "linked",
       "noise": null,
       "path": "repos/seguimiento-obras",
-      "split": "calibration"
+      "split": "evaluation"
     },
     {
       "category": "noise",
       "evidence_id": "sqr-api",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-027"
+        "APP-026"
       ],
       "expected_outcome": "linked",
       "noise": "abbreviation",
@@ -427,7 +622,7 @@
       "evidence_id": "svc-pagos-v2",
       "evidence_type": "repositorio",
       "expected_app_ids": [
-        "APP-004"
+        "APP-039"
       ],
       "expected_outcome": "linked",
       "noise": null,

@@ -1,0 +1,13 @@
+{
+  "name": "portal-proveedores-v2",
+  "version": "1.0.0",
+  "description": "Portal de Proveedores 2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "next": "^14.1.4",
+    "react": "^18.2.0"
+  }
+}
