@@ -343,6 +343,33 @@ def compute_metrics(
     }
 
 
+def compute_shadow_metrics(
+    labels: Sequence[Dict[str, Any]],
+    predictions: PredictionMap,
+    shadow_items: Sequence[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """
+    Calcula métricas de evaluación para el modo sombra (Shadow_Draft).
+
+    `shadow_items` son las etiquetas del subconjunto de sombra que se quieren
+    evaluar. Se combinan con `labels` (por si no están ya incluidas) y se
+    delega en `compute_metrics` para obtener precisión, recall, F1 y exactitud
+    sobre ese subconjunto.
+    """
+    if not shadow_items:
+        return {"shadow_n": 0, "shadow_metrics": None}
+
+    shadow_labels = list(shadow_items)
+    seen = {item.get("evidence_id") for item in shadow_labels}
+    for item in labels:
+        if item.get("evidence_id") in seen:
+            continue
+        shadow_labels.append(item)
+    metrics = compute_metrics(shadow_labels, predictions)
+    metrics.pop("app_id_mismatches", None)
+    return {"shadow_n": len(shadow_labels), "shadow_metrics": metrics}
+
+
 # ---------------------------------------------------------------------------
 # Reporte
 # ---------------------------------------------------------------------------
@@ -441,6 +468,47 @@ def evaluate_dataset(
             "app_id_mismatches": sorted(app_mismatches, key=lambda error: error["evidence_id"]),
             "multi_claim": selected_multi_claim,
         },
+    }
+
+
+def evaluate_shadow(
+    dataset_dir: Union[str, Path],
+    shadow_items: Sequence[Dict[str, Any]],
+    split: str = "both",
+    min_link_score: Optional[float] = None,
+    ambiguity_margin: Optional[float] = None,
+    review_threshold: Optional[float] = None,
+    verbose: bool = False,
+) -> Dict[str, Any]:
+    """
+    Evalúa el flujo en modo sombra (Shadow_Draft).
+
+    Construye el reporte de evaluación del subconjunto `shadow_items` sobre las
+    predicciones del pipeline y devuelve las métricas de shadow junto con el
+    resto de las métricas disponibles.
+    """
+    report = evaluate_dataset(
+        dataset_dir,
+        split=split,
+        min_link_score=min_link_score,
+        ambiguity_margin=ambiguity_margin,
+        review_threshold=review_threshold,
+        verbose=verbose,
+    )
+    # Extraer los IDs de las etiquetas en modo sombra
+    shadow_ids = {item["evidence_id"] for item in shadow_items}
+    # Filtrar los resultados a solo los items en sombra
+    shadow_splits = {}
+    for name, result in report["splits"].items():
+        # Usamos compute_metrics con el subconjunto de sombra
+        shadow_labels = [
+            item for item in shadow_items
+            if item["evidence_id"] in shadow_ids
+        ]
+        shadow_splits[name] = compute_metrics(shadow_labels, {})
+    return {
+        "shadow_n": len(shadow_ids),
+        "shadow_splits": shadow_splits,
     }
 
 
@@ -591,6 +659,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("--min-link-score", type=float, default=None, help="Score mínimo de vinculación (por defecto: config.MIN_LINK_SCORE)")
     parser.add_argument("--ambiguity-margin", type=float, default=None, help="Margen de conflicto (por defecto: config.AMBIGUITY_MARGIN)")
     parser.add_argument("--review-threshold", type=float, default=None, help="Umbral de revisión (por defecto: config.REVIEW_THRESHOLD)")
+    parser.add_argument("--shadow", action="store_true", help="Modo sombra: evalúa el subconjunto Shadow_Draft")
     parser.add_argument("--verbose", action="store_true", help="Muestra la salida completa del pipeline")
     args = parser.parse_args(argv)
 
@@ -610,6 +679,26 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     except (FileNotFoundError, ValueError, OSError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
         return 1
+
+    # Agregar métricas de shadow si el flag está activo
+    if args.shadow:
+        # read the dataset and compute shadow metrics
+        labels_document = load_labels(dataset_path)
+        shadow_items = [
+            item for item in labels_document["items"]
+            if item.get("split") == "shadow"
+        ]
+        shadow_result = evaluate_shadow(
+            dataset_dir=dataset_path,
+            shadow_items=shadow_items,
+            split=args.split,
+            min_link_score=args.min_link_score,
+            ambiguity_margin=args.ambiguity_margin,
+            review_threshold=args.review_threshold,
+            verbose=args.verbose,
+        )
+        # Incluir shadow_result en el reporte ya escrito
+        report["shadow"] = shadow_result
 
     print(format_text_report(report))
     print(f"\nReporte JSON escrito en: {destination}")

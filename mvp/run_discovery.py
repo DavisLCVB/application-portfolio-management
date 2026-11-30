@@ -53,6 +53,7 @@ def run_pipeline(
     ambiguity_margin: float = config.AMBIGUITY_MARGIN,
     min_link_score: Optional[float] = None,
     output_dir: Optional[Union[str, Path]] = None,
+    shadow: bool = False,
 ) -> Dict[str, Any]:
     """
     Ejecuta el pipeline completo de descubrimiento sobre fixtures de prueba,
@@ -62,10 +63,19 @@ def run_pipeline(
     `output_dir` permite redirigir los artefactos JSON a otra carpeta (p. ej.
     `/tmp` en un entorno serverless de solo lectura); por defecto usa
     `mvp/output/`.
+
+    `shadow=True` activa el modo sombra (Shadow_Draft): las hipótesis se
+    generan y anclan al catálogo pero con estado `Shadow_Draft` (no se
+    consideran publicadas) y los artefactos se escriben en
+    `mvp/output/shadow_<seed>/`.
     """
     fixtures_dir = BASE_DIR / "fixtures"
-    output_dir = Path(output_dir) if output_dir is not None else (BASE_DIR / "output")
+    if shadow and output_dir is None:
+        output_dir = Path(output_dir) if output_dir else (BASE_DIR / "output" / "shadow")
+    else:
+        output_dir = Path(output_dir) if output_dir is not None else (BASE_DIR / "output")
     output_dir.mkdir(parents=True, exist_ok=True)
+    shadow_status = "Shadow_Draft" if shadow else None
 
     print("================================================================================")
     print("  APM AI Discovery Pipeline - MVP 1 (Multimodal Continuous Discovery & Matching)  ")
@@ -223,6 +233,9 @@ def run_pipeline(
         hipotesis = anchored.fact_sheet
         tech = anchored.technical_evidences[0] if anchored.technical_evidences else None
         contract = anchored.contractual_evidences[0] if anchored.contractual_evidences else None
+        # Aplicar estado Shadow_Draft si el modo sombra está activo
+        if shadow:
+            hipotesis.status = "Shadow_Draft"
         fact_sheets.append(hipotesis)
         nudges = nudge_generator.evaluate_and_generate(hipotesis, tech, contract)
         all_nudges.extend(nudges)
@@ -376,6 +389,7 @@ if __name__ == "__main__":
     parser.add_argument("--umbral", dest="review_threshold", type=float, default=config.REVIEW_THRESHOLD, help="Umbral único de revisión del score heurístico (por defecto: config.REVIEW_THRESHOLD)")
     parser.add_argument("--margen-conflicto", dest="ambiguity_margin", type=float, default=config.AMBIGUITY_MARGIN, help="Margen bajo el cual dos aplicaciones candidatas se reportan como conflicto (por defecto: config.AMBIGUITY_MARGIN)")
     parser.add_argument("--catalog", dest="catalog_path", default=None, help="Catálogo existente de aplicaciones (.csv, .xlsx) usado como ancla de identidad")
+    parser.add_argument("--shadow", action="store_true", help="Activa modo sombra (Shadow_Draft): hipótesis no publicadas, salida en mvp/output/shadow/")
     args = parser.parse_args()
 
     run_pipeline(
@@ -386,4 +400,5 @@ if __name__ == "__main__":
         catalog_path=args.catalog_path,
         review_threshold=args.review_threshold,
         ambiguity_margin=args.ambiguity_margin,
+        shadow=args.shadow,
     )
