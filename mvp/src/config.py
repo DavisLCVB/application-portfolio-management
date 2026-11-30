@@ -22,3 +22,10 @@ MIN_LINK_SCORE: float = 0.5
 # reporta como conflicto en la cola de revisión humana y no se adjunta a
 # ninguna hipótesis.
 AMBIGUITY_MARGIN: float = 0.05
+
+# Modo sombra (shadow mode): cuando está activo, el pipeline ejecuta el flujo
+# completo de reconciliación y métricas pero NO modifica el catálogo maestro.
+# Las hipótesis se guardan con estado 'Shadow_Draft' y se escriben en
+# `mvp/output/shadow_<seed>/`. El modo se activa vía CLI `--shadow` o variable
+# de entorno `SHADOW_MODE=true`.
+SHADOW_MODE: bool = False
