@@ -68,9 +68,11 @@ class TestSyntheticDataset(unittest.TestCase):
             synthetic.generate(seed=43, out_dir=other)
             self.assertNotEqual(_tree_hashes(self.root), _tree_hashes(other))
 
-    def test_catalog_has_about_thirty_applications(self):
-        self.assertGreaterEqual(len(self.catalog), 28)
-        self.assertLessEqual(len(self.catalog), 32)
+    def test_catalog_has_enough_applications(self):
+        # El catálogo creció al añadir categorías (nombres casi idénticos,
+        # fuentes contradictorias, activos sin repositorio): ~40 aplicaciones.
+        self.assertGreaterEqual(len(self.catalog), 36)
+        self.assertLessEqual(len(self.catalog), 48)
         self.assertEqual(len({a.code for a in self.catalog}), len(self.catalog))
 
     def test_every_category_present_with_minimum_count(self):

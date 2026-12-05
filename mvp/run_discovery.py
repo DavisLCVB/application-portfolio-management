@@ -71,7 +71,7 @@ def run_pipeline(
     """
     fixtures_dir = BASE_DIR / "fixtures"
     if shadow and output_dir is None:
-        output_dir = Path(output_dir) if output_dir else (BASE_DIR / "output" / "shadow")
+        output_dir = BASE_DIR / "output" / "shadow"
     else:
         output_dir = Path(output_dir) if output_dir is not None else (BASE_DIR / "output")
     output_dir.mkdir(parents=True, exist_ok=True)

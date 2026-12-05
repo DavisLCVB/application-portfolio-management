@@ -55,6 +55,7 @@ CALIBRATION_RATIO = 0.7
 CATEGORIES = (
     "clear_match", "divergent_alias", "multi_app_contract",
     "orphan_repo", "orphan_contract", "conflict", "noise",
+    "near_identical_names", "contradictory_sources", "asset_no_repo_access",
 )
 
 # (nombre oficial, slug de repositorio, abreviatura)
@@ -111,6 +112,29 @@ TWINS: List[Tuple[str, str, Tuple[str, str]]] = [
     ("Sistema de Reportes Gerenciales", "reportes-gerenciales", ("Financieros", "Operativos")),
 ]
 
+# Aplicaciones con nombres casi idénticos (caso discordante del feedback profesor):
+# mismo score alto, distintos responsables/contratos → sistema conserva ambas fichas y remite a revisión
+NEAR_IDENTICAL: List[Tuple[str, str, str, str, str]] = [
+    ("Sistema de Facturación v1", "facturacion-v1", "java", "Facturación Electrónica Versión 1", "Carlos Mendoza"),
+    ("Sistema de Facturación v2", "facturacion-v2", "node", "Facturación Electrónica Versión 2", "Ana Gutiérrez"),
+    ("Portal de Proveedores 1.0", "portal-proveedores-v1", "java", "Portal Proveedores v1", "Roberto Silva"),
+    ("Portal de Proveedores 2.0", "portal-proveedores-v2", "node", "Portal Proveedores v2", "Patricia López"),
+]
+
+# Fuentes contradictorias: mismo activo con información dispar en distintas fuentes
+CONTRADICTORY_SOURCES: List[Tuple[str, str, str, List[str]]] = [
+    ("catastro-digital", "Catastro Digital", "java", ["Contrato TDR-2024-ORG-1111 dice Java 11", "Repositorio usa Java 17"]),
+    ("gestion-documental", "Gestión Documental", "node", ["TDR indica Node 18", "Dockerfile usa Node 20"]),
+]
+
+# Activos sin acceso a repositorio (solo contrato, sin evidencia técnica)
+ASSET_NO_REPO: List[Tuple[str, str, str]] = [
+    ("legacy-contabilidad", "Contabilidad Legacy", "java"),
+    ("legacy-nomina", "Nómina Legacy", "node"),
+    ("legacy-tesoreria", "Tesorería Legacy", "java"),
+    ("legacy-presupuesto", "Presupuesto Legacy", "node"),
+]
+
 # Pocos proveedores repartidos entre muchas aplicaciones: ruido de "proveedor repetido"
 VENDORS = [
     "Consorcio Andino de Software S.A.C.",
@@ -129,6 +153,7 @@ STACKS = {
 
 N_CLEAR, N_DIVERGENT, N_TWINS, N_NOISE, N_MULTI_POOL, N_MULTI = 5, 4, 4, 6, 7, 4
 N_ORPHAN_REPOS, N_ORPHAN_CONTRACTS = 4, 4
+N_NEAR_IDENTICAL, N_CONTRADICTORY, N_NO_REPO = 4, 2, 4
 
 
 def _de(name: str) -> str:
@@ -242,13 +267,25 @@ def build(seed: int) -> Dict[str, object]:
     for base, slug, quals in twins:
         for q in quals:
             apps.append({"key": f"{slug}#{q}", "name": f"{base} {q}", "alias": "", "slug": slug, "abbr": ""})
+    # Aplicaciones casi idénticas (caso discordante): se conservan ambas fichas, no se fusionan
+    for name, slug, kind, alias, owner in NEAR_IDENTICAL:
+        apps.append({"key": slug, "name": name, "alias": alias, "slug": slug, "abbr": "",
+                     "kind_override": kind, "owner_override": owner})
+    # Activos con fuentes contradictorias (mismo activo, info distinta en contrato vs repo)
+    for slug, name, kind, _ in CONTRADICTORY_SOURCES:
+        apps.append({"key": slug, "name": name, "alias": "", "slug": slug, "abbr": "",
+                     "kind_override": kind, "contradictory": True})
+    # Activos sin repositorio (solo contrato, sin evidencia técnica)
+    for slug, name, kind in ASSET_NO_REPO:
+        apps.append({"key": slug, "name": name, "alias": "", "slug": slug, "abbr": "",
+                     "kind_override": kind, "no_repo": True})
     rng.shuffle(apps)  # los códigos no delatan la categoría
     twin_kind = {slug: rng.choice(["java", "node"]) for _, slug, _ in twins}
     for i, app in enumerate(apps, start=1):
         app["code"] = f"APP-{i:03d}"
-        app["kind"] = twin_kind.get(app["slug"]) or rng.choice(["java", "node"])
+        app["kind"] = app.get("kind_override") or twin_kind.get(app["slug"]) or rng.choice(["java", "node"])
         app["vendor"] = rng.choice(VENDORS)
-        app["owner"] = rng.choice(OWNERS)
+        app["owner"] = app.get("owner_override") or rng.choice(OWNERS)
     by_key = {a["key"]: a for a in apps}
 
     files: Dict[str, str] = {}
@@ -310,6 +347,32 @@ def build(seed: int) -> Dict[str, object]:
     for name, _, _ in orphan_contracts:
         add_tdr(f"Implementación {_de(name)}", rng.choice(VENDORS), rng.choice(["java", "node"]),
                 "orphan_contract", "orphan", [])
+
+    # near_identical_names: apps con nombres casi idénticos (caso discordante del feedback)
+    # Cada app tiene su propio repo y TDR, pero el reconciliador debe detectar la similitud
+    # y remitir a revisión (no fusionar). expected_outcome = "linked" a su propio app_id.
+    for name, slug, kind, alias, owner in NEAR_IDENTICAL:
+        a = by_key[slug]
+        add_repo(slug, a["name"], a["kind"], "near_identical_names", "linked", [a["code"]])
+        add_tdr(f"Soporte y Mantenimiento {_de(a['name'])}", a["vendor"], a["kind"],
+                "near_identical_names", "linked", [a["code"]])
+
+    # contradictory_sources: mismo activo con información contradictoria entre fuentes
+    # Cada fuente se vincula al mismo app_id (expected_outcome = "linked"),
+    # pero el reconciliador debe marcar la discrepancia para revisión.
+    for slug, name, kind, contradictions in CONTRADICTORY_SOURCES:
+        a = by_key[slug]
+        add_repo(slug, a["name"], a["kind"], "contradictory_sources", "linked", [a["code"]])
+        add_tdr(f"Soporte {_de(a['name'])} (fuente contradictoria)", a["vendor"], a["kind"],
+                "contradictory_sources", "linked", [a["code"]])
+
+    # asset_no_repo_access: activos en catálogo sin evidencia técnica (solo contrato)
+    # El contrato se vincula a la app (expected_outcome = "linked"), pero la app
+    # queda marcada como activo sin repositorio accesible.
+    for slug, name, kind in ASSET_NO_REPO:
+        a = by_key[slug]
+        add_tdr(f"Mantenimiento Legacy {_de(a['name'])}", a["vendor"], a["kind"],
+                "asset_no_repo_access", "linked", [a["code"]])
 
     # Partición estratificada por categoría
     for category in CATEGORIES:
