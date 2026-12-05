@@ -398,3 +398,38 @@ uv run python calibrate.py
 ```
 
 Salidas: `output/calibration_report.json` y `output/evaluation_report.json`.
+
+---
+
+## 10. Modo Sombra (Shadow_Draft)
+
+El pipeline incluye un **modo sombra** activable mediante:
+- Flag CLI: `uv run python run_discovery.py --shadow ...`
+- Variable de configuración: `SHADOW_MODE=true` en `src/config.py` (default: `False`)
+
+**Comportamiento**:
+- Todas las hipótesis generadas en modo sombra reciben estado `Shadow_Draft` (no `Borrador`, no `Publicado`).
+- Los artefactos JSON se escriben en `mvp/output/shadow_<seed>/` en lugar de `mvp/output/`.
+- `evaluate.py --shadow` calcula métricas sobre el subconjunto `shadow` de `labels.json` usando el esquema `mvp.shadow.v1`.
+
+**Uso**:
+```bash
+cd mvp
+uv run python run_discovery.py --shadow --repos datasets/sintetico/repos \
+    --contracts datasets/sintetico/contratos --catalog datasets/sintetico/catalogo_aplicaciones.csv
+uv run python evaluate.py --split both --shadow
+```
+
+## 11. Matriz de Permisos
+
+La gobernanza del APM se refuerza con una matriz 6×6 (roles × tipos de cambio) exportada desde `src/permissions.py`:
+
+```python
+from src.permissions import can, roles_for, get_permissions
+
+# Verificar si un rol puede aprobar un cambio crítico
+can("critical_change", "arquitecto", "approve")   # True
+can("critical_change", "observador_ia", "write")   # False
+```
+
+Los tests de `tests/test_permissions.py` garantizan la consistencia de la matriz.

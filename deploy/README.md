@@ -41,6 +41,43 @@ infra/
 - [`gcloud`](https://cloud.google.com/sdk/docs/install) autenticado, `docker` y
   `terraform` (≥ 1.5) instalados.
 
+## Desarrollo local con `uv`
+
+El MVP y la API usan [`uv`](https://docs.astral.sh/uv/) como gestor de dependencias y entorno virtual:
+
+```bash
+# Instalar uv (si no está instalado)
+curl -LsSf https://astral.sh/uv/install.sh | sh
+
+# Ejecutar tests del MVP
+cd mvp
+uv run --with pytest pytest tests/ -q
+
+# Generar dataset sintético
+cd mvp
+uv run python -m src.synthetic --seed 42 --out datasets/sintetico
+
+# Ejecutar pipeline de descubrimiento
+cd mvp
+uv run python run_discovery.py --repos datasets/sintetico/repos \
+    --contracts datasets/sintetico/contratos --catalog datasets/sintetico/catalogo_aplicaciones.csv
+
+# Modo sombra (Shadow_Draft)
+cd mvp
+uv run python run_discovery.py --shadow --repos datasets/sintetico/repos \
+    --contracts datasets/sintetico/contratos --catalog datasets/sintetico/catalogo_aplicaciones.csv
+
+# Evaluar resultados
+cd mvp
+uv run python evaluate.py --split both
+uv run python evaluate.py --split both --shadow
+
+# Ejecutar la API localmente
+cd deploy
+uv run uvicorn app:app --reload --port 8000
+# http://127.0.0.1:8000/docs
+```
+
 ## Despliegue paso a paso
 
 ```bash

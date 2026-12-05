@@ -321,7 +321,7 @@ await loadIcons(['FaProjectDiagram', 'FaCodeBranch', 'FaFileContract', 'FaDataba
   // score bar: 0..1 mapped to x 0.8..12.5; threshold 0.85
   const x0 = 0.8, x1 = 12.5, xt = x0 + (x1 - x0) * 0.85;
   txt(s, 'Requiere Verificación', x0, 2.0, 6.0, 0.35, 15, C.amber, true);
-  txt(s, 'Publicación directa', xt - 1.0, 2.0, x1 - xt + 1.0, 0.35, 15, C.blue, true, { align: 'right' });
+  txt(s, 'Publicación directa (atrib. técnicos deterministas)', xt - 1.0, 2.0, x1 - xt + 1.0, 0.35, 13, C.blue, true, { align: 'right' });
   card(s, x0, 2.5, xt - x0, 0.8, C.amberL, 0.04);
   card(s, xt, 2.5, x1 - xt, 0.8, C.blueL, 0.04);
   s.addShape(pres.ShapeType.line, { x: xt, y: 2.35, w: 0, h: 1.1, line: { color: C.navy, width: 2.5 } });
@@ -416,7 +416,7 @@ await loadIcons(['FaProjectDiagram', 'FaCodeBranch', 'FaFileContract', 'FaDataba
   card(s, 4.2, y1, 8.53, lh, C.deep);
   label(s, 'Automático', 4.5, y1 + 0.22, 7.9, C.ice);
   txt(s, 'Solo atributos técnicos deterministas: stack, versiones, dependencias, endpoints.', 4.5, y1 + 0.58, 7.9, 0.4, 16, C.white, true);
-  txt(s, 'Publicación directa · con procedencia · reversible por cualquier persona', 4.5, y1 + 1.05, 7.9, 0.4, 14, C.ice);
+  txt(s, 'Publicación directa · con procedencia · reversión por roles autorizados', 4.5, y1 + 1.05, 7.9, 0.4, 14, C.ice);
   // lane 2: gated by a person
   const gy = y2 + lh / 2;
   conn(s, 3.5, gy, 4.2, gy, C.yellow, { width: 2 });

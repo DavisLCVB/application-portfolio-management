@@ -122,7 +122,7 @@ El desafío principal en organizaciones reales es que el código y los contratos
 
   | Resultado | Significado | Siguiente paso |
   |---|---|---|
-  | **Hipótesis conciliada** | La evidencia se vincula a una o más aplicaciones del catálogo (N:M) | Publicación directa o micro-nudge según el umbral |
+  | **Hipótesis conciliada** | La evidencia se vincula a una o más aplicaciones del catálogo (N:M) | Publicación directa (solo de atributos técnicos deterministas) o micro-nudge según el umbral |
   | **Candidato huérfano** | Sin coincidencia en el catálogo: repositorio, despliegue o contrato que no corresponde a ninguna aplicación conocida (posible Shadow IT) | Cola de revisión humana: el arquitecto decide si es una aplicación nueva, un componente de otra o un descarte |
   | **Conflicto** | La evidencia coincide con más de una aplicación sin poder discriminar | Cola de revisión humana, igual que los conflictos de la CMDB |
 
@@ -151,13 +151,37 @@ El descubrimiento no es una carga única: los agentes vuelven a escanear las fue
 
 La publicación automática de atributos técnicos es coherente con *"la IA propone, la persona dispone"*: solo aplica a datos extraídos por reglas deterministas y verificables (no por un LLM), cada valor queda trazado a su evidencia primaria y cualquier persona responsable puede revertirlo o corregirlo, momento a partir del cual pasa a ser un valor validado con precedencia sobre los escaneos siguientes. Las reglas de autoridad y procedencia se detallan en [Gobierno y procedencia de datos](../gobierno-datos/#descubrimiento-continuo-y-precedencia).
 
+### Modo Sombra (Shadow_Draft) — Evaluación sin riesgo de producción
+
+Para permitir la experimentación y calibración continua sin afectar el catálogo oficial, el pipeline incluye un **modo sombra** activable mediante `--shadow` (CLI) o la variable de configuración `SHADOW_MODE`.
+
+- **Estado `Shadow_Draft`**: Todas las hipótesis generadas en modo sombra reciben este estado (no `Borrador`, no `Publicado`). Son visibles solo en la partición de sombra y no se consideran para métricas de producción ni para la cola de revisión humana principal.
+- **Directorio de salida aislado**: Los artefactos JSON se escriben en `mvp/output/shadow_<seed>/` en lugar de `mvp/output/`, permitiendo comparar ejecuciones sin contaminar el estado productivo.
+- **Esquema de evaluación `mvp.shadow.v1`**: Extiende el reporte estándar con métricas específicas del flujo sombra (`shadow_n`, `shadow_splits`), permitiendo validar la metodología sobre subconjuntos etiquetados como `shadow` en `labels.json`.
+- **Caso de uso**: Validar nuevas reglas de reconciliación, umbrales o fuentes de datos sobre datos históricos etiquetados antes de promoverlos a producción.
+
+### Matriz de permisos por tipo de cambio y rol
+
+La gobernanza del APM se refuerza con una **matriz de permisos 6×6** que define qué acciones puede realizar cada rol sobre cada tipo de cambio. Esta matriz se exporta desde `mvp/src/permissions.py` y se evalúa en tiempo de ejecución:
+
+| Rol \ Tipo de cambio | identity_change | critical_change | routine_change | publication | reversal | shadow_draft |
+|---|---:|---:|---:|---:|---:|---:|
+| **arquitecto** | ✅ read,write,approve | ✅ read,write,approve | ✅ read,write,approve | ✅ read,write,approve | ✅ read,write,approve | ✅ read,write,approve |
+| **administrador** | ✅ read,write | ✅ read,write | ✅ read,write,approve | ✅ read,write | ✅ read,write | ✅ read,write |
+| **analista_datos** | ✅ read | ✅ read | ✅ read,write | ✅ read | ✅ read | ✅ read,write |
+| **gestor_cambio** | ✅ read | ✅ read,write | ✅ read,write,approve | ✅ read | ✅ read,write | ✅ read,write |
+| **revisor_normativo** | ✅ read | ✅ read,approve | ✅ read | ✅ read,approve | ✅ read | ✅ read |
+| **observador_ia** | ✅ read | ✅ read | ✅ read | ✅ read | ✅ read | ✅ read |
+
+> **Base**: Todos los roles tienen `read` sobre todos los tipos de cambio. La matriz es la **única fuente de verdad** de permisos; los tests de `tests/test_permissions.py` garantizan su consistencia.
+
 ### Calibración del score de confianza
 
 El *score* heurístico del reconciliador no es una probabilidad: es un número entre $0.0$ y $1.0$ cuyos umbrales deben fijarse con evidencia, no suponerse. Para demostrar la metodología de calibración —en ausencia de datos reales— el MVP incluye un **piloto de calibración sobre un conjunto sintético etiquetado** (`mvp/`), con verdad conocida (*ground truth*) y ejecución determinista.
 
 **Método**:
 
-- **Conjunto sintético determinista** (`mvp/datasets/sintetico/`, semilla fija): ~30 aplicaciones de catálogo y 36 evidencias (repos y TDRs) distribuidas en siete categorías deliberadas —coincidencia clara, alias divergente, contrato multi-aplicación, repositorio/contrato huérfano, empate ambiguo (conflicto) y ruido (typos, abreviaturas, proveedores repetidos)—, cada una con su resultado esperado en `labels.json`.
+- **Conjunto sintético determinista** (`mvp/datasets/sintetico/`, semilla fija): 52 aplicaciones de catálogo y 52 evidencias (repositorios y TDRs) distribuidas en **diez categorías** deliberadas —coincidencia clara, alias divergente, contrato multi-aplicación, repositorio/contrato huérfano, empate ambiguo (conflicto), ruido (typos, abreviaturas, proveedores repetidos), nombres casi idénticos (caso discordante), fuentes contradictorias y activos sin acceso a repositorio—, cada una con su resultado esperado en `labels.json`.
 - **Separación calibración/evaluación** (≈70 % / 30 %, estratificada por categoría): los umbrales se seleccionan solo sobre la partición de calibración y se reportan sobre la partición de evaluación reservada, para no sobreajustar.
 - **Barrido de umbrales** (`mvp/calibrate.py`): se evalúa una rejilla de `MIN_LINK_SCORE` × `AMBIGUITY_MARGIN` y se elige la combinación por exactitud máxima, F1 macro y menor número de conflictos; `REVIEW_THRESHOLD` se elige como el menor umbral con cero errores auto-publicados, o el que minimiza errores si ninguno lo alcanza.
 - **Doble criterio de identidad** (`app_ids`): la coincidencia de aplicaciones se mide como conjunto exacto y como superconjunto (el esperado contenido en el predicho), para distinguir aciertos plenos de vínculos con aplicaciones de más.
@@ -174,6 +198,15 @@ El *score* heurístico del reconciliador no es una probabilidad: es un número e
 - El entregable del piloto es la **metodología** (barrido reproducible, separación calibración/evaluación, métricas por clase y matriz de confusión), no un desempeño medido sobre datos reales.
 - Con particiones tan pequeñas, las diferencias de una o dos evidencias son ruido de medición; los resultados deben releerse al disponer de datos reales.
 - **Supuesto académico**: el caso no cuenta con datos reales, por lo que el acceso a repositorios de proveedores y TDRs se declara como supuesto; la calibración se demuestra con datos sintéticos de verdad conocida, nunca con datos de una organización real.
+
+### Nuevas categorías sintéticas (semilla 42)
+
+El dataset generado incluye **10 categorías** en lugar de las 7 originales:
+- `near_identical_names` — nombres casi idénticos (4 apps)
+- `contradictory_sources` — fuentes contradictorias (2 TDRs)
+- `asset_no_repo_access` — activos sin repositorio accesible (4 contratos)
+- `nearly_identical_names`: 8 items
+- Total: 52 items / 10 categories. Las nuevas categorías reflejan casos de duplicidad de nombre, información disuada entre fuentes y activos sin evidencia técnica, ampliando la cobertura de la reconciliación.
 
 ---
 

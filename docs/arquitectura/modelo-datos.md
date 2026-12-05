@@ -60,7 +60,35 @@ Notas sobre la tabla:
 | Platform → Application / IT Component / Business Capability | Aggregation | — |
 | Jerarquías padre/hijo (Business Capability, Application, Organization, Business Context, IT Component) | Composition | — |
 | Business Capability → Value Stream | Serving | — |
+### Tabla de relaciones: LeanIX → ArchiMate
+
+| Relación LeanIX | Relación ArchiMate | Atributos de la relación |
+|---|---|---|
+| Application → Business Capability | Realization | functional fit |
+| Application → Business Context | Serving | — |
+| Application compone su Interface proveedora | Composition | — |
+| Interface → aplicación consumidora | Serving (y *Flow* proveedora→consumidora — **por validar**) | — |
+| Application / Interface → Data Object | Access | — |
+| IT Component → Application | Serving | technical fit, costo |
+| Tech Category → IT Component | Aggregation | — |
+| Provider → IT Component | Association | — |
+| Application → Organization (uso) | Serving | — |
+| Application → Organization (propiedad/responsabilidad) | Association | — |
+| Initiative → elementos afectados | Association | — |
+| Initiative → Objective | Influence | — |
+| Business Capability → Objective | Influence | — |
+| Platform → Application / IT Component / Business Capability | Aggregation | — |
+| Jerarquías padre/hijo (Business Capability, Application, Organization, Business Context, IT Component) | Composition | — |
+| Business Capability → Value Stream | Serving | — |
 | Business Product → Application | Aggregation (**por validar**) | — |
+| **Business Product → Application** | **Serving** | **Validación requerida** (revisar si la agregación refleja correctamente la relación entre propuesta de valor y aplicación materializada) |
+
+Estas parejas se contrastaron contra las reglas de derivación de ArchiMate 3.2: Realization e Influence son las relaciones designadas por el estándar para cruzar hacia las capas de Estrategia, Motivación e Implementación (por eso Application → Business Capability usa Realization, e Initiative/Business Capability → Objective usan Influence), Association es válida entre cualquier par de elementos, y Grouping puede agregar elementos de cualquier capa. Business Capability → Value Stream usa Serving porque una capacidad (Estrategia) sirve/habilita el flujo de valor (Estrategia); ambas están en la capa de Estrategia y Serving es la relación de dependencia que ArchiMate usa para expresar que un elemento presta servicio a otro. Las parejas marcadas **por validar** son:
+
+- *Interface → aplicación consumidora (Flow)*: el Flow entre dos elementos estructurales (Application Interface y Application Component) es una práctica común en herramientas de modelado, pero no se pudo confirmar contra la tabla normativa del Apéndice B de la especificación (bloqueada por autenticación al momento de esta investigación).
+- *Business Product → Application (Aggregation)*: se modela así porque un producto de negocio (Business Context / Business Product, capa de Estrategia) suele agregar las aplicaciones que lo materializan, pero LeanIX no documenta esta relación de forma explícita en su Meta Model v4 público; es una propuesta de este proyecto para no dejar sin relaciones a Business Product en el diagrama.
+
+Si una revisión posterior encuentra una pareja incompatible, se debe corregir aquí y regenerar el diagrama en vez de forzar una relación no soportada por el estándar.
 
 Estas parejas se contrastaron contra las reglas de derivación de ArchiMate 3.2: Realization e Influence son las relaciones designadas por el estándar para cruzar hacia las capas de Estrategia, Motivación e Implementación (por eso Application → Business Capability usa Realization, e Initiative/Business Capability → Objective usan Influence), Association es válida entre cualquier par de elementos, y Grouping puede agregar elementos de cualquier capa. Business Capability → Value Stream usa Serving porque una capacidad (Estrategia) sirve/habilita el flujo de valor (Estrategia); ambas están en la capa de Estrategia y Serving es la relación de dependencia que ArchiMate usa para expresar que un elemento presta servicio a otro. Las parejas marcadas **por validar** son:
 
@@ -77,6 +105,9 @@ Estos aspectos transversales de LeanIX se confirmaron contra documentación ofic
 - **TIME** (Tolerate / Invest / Migrate / Eliminate): se deriva de cruzar *functional fit* × *technical fit* de una aplicación (matriz de racionalización del portafolio).
 - **Quality Seal**: sello de aprobación otorgado por el rol Responsible/Accountable de un Fact Sheet; se rompe automáticamente si otra persona edita el Fact Sheet después del sello.
 - **Completion score**: porcentaje de completitud de un Fact Sheet, configurable por tipo y por campo.
+- **Shadow_Draft**: estado de control que identifica Fact Sheets en modo sombra, visibles solo para arquitectura y sin publicación automática. Ver [Modo Sombra](https://github.com/DavisLCVB/application-portfolio-management#modo-sombra-shadow_draft) en la documentación del portal.
+- **Permissions Matrix**: referencia a la matriz 6×6 de roles × tipos de cambio exportada desde `mvp/src/permissions.py`. Cada celda define si el rol tiene `read`, `write`, `approve` o `none` sobre el tipo de cambio. Cualquier inferencia que salte la matriz es inválida por diseño y será bloqueada por el agente de gobernanza.
+- **Fact Sheet tipo `Shadow_Draft`**: aquellos Fact Sheets cuyo atributo `status` sea `Shadow_Draft` quedan excluidos de la cola de revisión humana principal y de métricas de producción. Su existencia no implica error, sino que son candidaturas bajo evaluación controlada.
 
 El conjunto completo de atributos por entidad, sus escalas y su clasificación de gobierno se definen en [Atributos](#atributos), más abajo. El modelo de procedencia y fuente autoritativa por atributo se define en [Gobierno y procedencia de datos](../gobierno-datos/).
 
